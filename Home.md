@@ -20,6 +20,9 @@ It also has some perks for players using the CoreConfig mod:
 # Implementation
 To use this in your own mod, you can add Jitpack as a repository, then implement my API directly into the mod. This makes having the configuration mod *optional* and players will not have to download CoreConfig alongside your mod. Below is how to implement it with gradle or maven.
 
+> [!NOTE]
+> If players do not have the CoreConfig mod installed, supplies default values will **ALWAYS** be used.
+
 ```gradle
 repositories {
     maven { url "https://jitpack.io" }
