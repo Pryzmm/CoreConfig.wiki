@@ -1,6 +1,8 @@
 # What Are Entries?
 Entries are what CoreConfig uses to setup configuration options for your mod. Each entry comes with a `Builder`, and allows for easy customization of the value, adding limitations, aesthetics, or helpful information for the player. All entries, once built, have a `getValue()` method, which will return either the default value, or a user changed value. All entries also have a `getUnsavedValue()` method, which gets the current value of an entry, whether it's been saved to file or not. **Using this method is not stable, as some values, like text input values, may not be parsed correctly yet!** It is always preferred to use `getValue()`.
 
+All builders, with the exception of DividerEntrys and CustomEntrys, require 2 arguments: an Identifier and a default value. The identifier is used for translation, and the default value is used if it hasn't been changed in the config, or if the player does not have the CoreConfig mod installed.
+
 Here's an example `BooleanEntry` with a divider that I use to change textures to switches:
 ```java
 // Creates a new divider for options to attach to
@@ -31,4 +33,105 @@ All entries, with the exception of dividers, come with a preset of options in th
 - `requiresRestart()`: If true, getValue() will only be changed once a restart occurs
 - `priority()`: Used for sorting; the higher the value, the higher up the list it is. Impacted if a divider is supplied
 - `divider()`: Used for sorting; "divides" options into their own section
+- `hoverColor()`: Used for aesthetic; changes the layer of color added when hovering over a button
 - `build()`: Completes the building process; no other options can be added or changed once built
+
+Not all entries are limited to these methods alone. Below are all the currently available entries and their extra methods.
+
+## BooleanEntry
+BooleanEntry allows for true/false values to be easily changed.
+
+```java
+new BooleanEntry.Builder(Identifier identifier, boolean defaultValue)
+```
+
+No extra build options come with BooleanEntry
+
+## StringEntry
+StringEntry has a text input to the right of button, allowing for strings of text to be inputted.
+
+```java
+new StringEntry.Builder(Identifier identifier, @Nullable String defaultValue)
+// Despite being nullable, it will always return an empty string as a default value if null
+```
+
+StringEntry comes with extra builder options:
+- `minimumLength()`: Sets the minimum length a string should be to be considered valid
+- `maximumLength()`: Sets the maximum length a string should be to be considered valid
+
+## IntegerEntry
+IntegerEntry has a text input to the right of button, allowing for integers to be inputted. Values that are not integers will not be accepted and throw an in game warning.
+
+```java
+new IntegerEntry.Builder(Identifier identifier, @Nullable Integer defaultValue)
+// Despite being nullable, it will always return 0 as a default value if null
+```
+
+IntegerEntry comes with extra builder options:
+- `minimum()`: Sets the minimum value an integer should be to be considered valid
+- `maximum()`: Sets the maximum value an integer should be to be considered valid
+
+## DoubleEntry
+DoubleEntry has a text input to the right of button, allowing for doubles to be inputted. Values that are not doubles will not be accepted and throw an in game warning.
+
+```java
+new DoubleEntry.Builder(Identifier identifier, @Nullable Double defaultValue)
+// Despite being nullable, it will always return 0d as a default value if null
+```
+
+DoubleEntry comes with extra builder options:
+- `minimum()`: Sets the minimum value a double should be to be considered valid
+- `maximum()`: Sets the maximum value a double should be to be considered valid
+
+## FloatEntry
+FloatEntry has a text input to the right of button, allowing for doubles to be inputted. Values that are not floats will not be accepted and throw an in game warning.
+
+```java
+new FloatEntry.Builder(Identifier identifier, @Nullable Float defaultValue)
+// Despite being nullable, it will always return 0f as a default value if null
+```
+
+FloatEntry comes with extra builder options:
+- `minimum()`: Sets the minimum value a float should be to be considered valid
+- `maximum()`: Sets the maximum value a float should be to be considered valid
+
+## WebsiteEntry
+WebsiteEntry will open a website on the player's default browser. Alternatively, this can also be used to open the file explorer in the running directory if the given directory is found. If a valid URL or path is not given, this will silently fail.
+
+```java
+new WebsiteEntry.Builder(Identifier identifier, @NotNull String website)
+```
+
+No extra build options come with WebsiteEntry
+
+## ColorEntry
+ColorEntry supports both RGB and ARGB colors, and supplies players with an in-game color picker when opened.
+
+```java
+new ColorEntry.Builder(Identifier identifier, @Nullable Integer defaultValue)
+// Despite being nullable, it will always return 0 (or 0x00000000) as a default value if null
+```
+
+ColorEntry comes with extra builder options:
+- `allowAlpha()`: Toggles the opacity slider when selecting a color; getValue() will usually return values such as 0xFFFFFF, where ARGB returns values such as 0xFFFFFFFF
+
+## CustomEntry
+CustomEntry will execute a `Runnable` once clicked, allowing for anything to happen
+
+```java
+new CustomEntry.Builder(Identifier identifier)
+```
+
+CustomEntry comes with extra builder options:
+- `runnable()`: Stores and executes a runnable once the button is clicked
+
+## DividerEntry
+Despite also being called an Entry, DividerEntrys are not buttons, and instead are used for sorting and "dividing" mod options into multiple categories. Entries that do not have attached dividers will be added to the top of the configuration list, sorted by priority.
+
+```java
+new DividerEntry.Builder(Identifier identifier)
+```
+
+DividerEntry only comes with the following options:
+- `textColor()`: Sets the text and divider color of the divider
+- `priority()`: Used for sorting, sorts based on the priority of other dividers
