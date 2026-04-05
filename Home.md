@@ -1,7 +1,7 @@
 # What is CoreConfig?
 CoreConfig is a modern and easy-to-use configuration mod that allows developers to easily implement settings that users can change at will. CoreConfig is highly customizable and can even have decorated banners, button colors and more, specific to the viewed mod, making it a viable option for new mods.
 
-<img width="1151" height="647" alt="image" src="https://github.com/user-attachments/assets/f935da62-a88f-4ae4-bda4-92a88e7faf51" />
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/f935da62-a88f-4ae4-bda4-92a88e7faf51" />
 
 # Features
 CoreConfig comes with a bunch of features for developers:
