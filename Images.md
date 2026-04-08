@@ -12,3 +12,8 @@ Should be self-explanatory, but just in case:
 - `height`: The height of the **full image**
 - `frameHeight`: Defaults to `height`; the height to display a **frame of the image**
 - `ticks`: Defaults to `-1`; the amount of time in ticks before displaying the next frame
+
+> [!NOTE]
+> If the `frameHeight` is not a multiple of `height`, your animation will not properly play.
+> <br>
+> (i.e. a `frameHeight` of 43 and a `height` of 86 will run an animation, but a `frameHeight` of 57 will not)
