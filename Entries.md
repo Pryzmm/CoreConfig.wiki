@@ -28,7 +28,7 @@ booleanUseSwitchTexture.getValue();
 ## Getting Entry Values
 99 times out of 100 you will use `getValue()` in your Entry to get the **CORRECT** value, though there are other methods to get other values if needed.
 - `getValue()`: The go-to method, gets the currently active value
-- `getUnsavedValue()`: Gets whatever value the user has put in the form of an `Object`, despite whether or not they saved the config.
+- `getUnsavedValue()`: Gets whatever value the user has put in the form of an `Object`, despite whether or not they saved.
 - `getDefaultValue()`: Gets the default value of the configuration
 - `getClientValue()`: Gets the saved value on the client's end
 - `getServerValue()`: Gets the overriding value, if possible, from what the server sent to the client
