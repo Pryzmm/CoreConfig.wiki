@@ -1,7 +1,7 @@
 # What Are Entries?
-Entries are what CoreConfig uses to setup configuration options for your mod. Each entry comes with a `Builder`, and allows for easy customization of the value, adding limitations, aesthetics, or helpful information for the player. All entries, once built, have a `getValue()` method, which will return either the default value, or a user changed value. All entries also have a `getUnsavedValue()` method, which gets the current value of an entry, whether it's been saved to file or not. **Using this method is not stable, as some values, like text input values, may not be parsed correctly yet!** It is always preferred to use `getValue()`.
+Entries are what CoreConfig uses to setup configuration options for your mod. Each entry comes with a `Builder`, and allows for easy customization of the value, adding limitations, aesthetics, or helpful information for the player. All entries, once built, have a `getValue()` method, which will return either the default value, or a user changed value.
 
-All builders, with the exception of DividerEntrys and CustomEntrys, require 2 arguments: an Identifier and a default value. The identifier is used for translation, and the default value is used if it hasn't been changed in the config, or if the player does not have the CoreConfig mod installed.
+All builders, with the exception of DividerEntrys and CustomEntrys, require 3 arguments: a mod ID, a translation, and a default value. The default value is used if it hasn't been changed in the config, or if the player does not have the CoreConfig mod installed.
 
 Here's an example `BooleanEntry` with a divider that I use to change textures to switches:
 ```java
@@ -25,10 +25,20 @@ public static BooleanEntry booleanUseSwitchTexture = new BooleanEntry.Builder(Id
 booleanUseSwitchTexture.getValue();
 ```
 
+## Getting Entry Values
+99 times out of 100 you will use `getValue()` in your Entry to get the **CORRECT** value, though there are other methods to get other values if needed.
+- `getValue()`: The go-to method, gets the currently active value
+- `getUnsavedValue()`: Gets whatever value the user has put in the form of an `Object`, despite whether or not they saved the config.
+- `getDefaultValue()`: Gets the default value of the configuration
+- `getClientValue()`: Gets the saved value on the client's end
+- `getServerValue()`: Gets the overriding value, if possible, from what the server sent to the client
+
+Server values will ALWAYS override the client value if `ConfigType` is not `CLIENT`
+
 # Entry Options
 All entries, with the exception of dividers, come with a preset of options in the builder:
 - `identifier()`: Used to identify the setting. The path of identifiers is also used for translations
-- `descriptor()`: Inputs text into a displayed tooltip when the option is hovered over
+- `descriptor()`: A component; inputs text into a displayed tooltip when the option is hovered over
 - `image()`: Adds an image to the top of a displayed tooltip; the descriptor is not required to display images
 - `requiresRestart()`: If true, getValue() will only be changed once a restart occurs
 - `priority()`: Used for sorting; the higher the value, the higher up the list it is. Impacted if a divider is supplied
