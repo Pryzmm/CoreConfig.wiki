@@ -47,7 +47,7 @@ All entries, with the exception of dividers, come with a preset of options in th
 - `hoverColor()`: Used for aesthetic; changes the layer of color added when hovering over a button
 - `build()`: Completes the building process; no other options can be added or changed once built
 
-`type()` accepts a custom `ConfigType` enum, which determines whether the player can configurate the option if they're host on a server.
+`type()` accepts a custom `ConfigType` enum, which determines whether the player can configurate the option if they're host on a server. Configurations are `CLIENT` by default.
 - `CLIENT`: The player can configure the option whenever, and the option will not be overridden by any server. The server will not see any values changed here.
 - `SERVER`: The server can configure the option, and the option will be locked unless the player is the host of the server.
 - `COMMON`: The player can configure the option in the main menu and in worlds they host, as well as servers that aren't currently overriding the value. The server will override this config value if the server allows.
