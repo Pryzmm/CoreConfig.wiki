@@ -41,18 +41,25 @@ All entries, with the exception of dividers, come with a preset of options in th
 - `descriptor()`: A component; inputs text into a displayed tooltip when the option is hovered over
 - `image()`: Adds an image to the top of a displayed tooltip; the descriptor is not required to display images
 - `requiresRestart()`: If true, getValue() will only be changed once a restart occurs
+- `type()`: Sets whether this option is client only, server sided, or both
 - `priority()`: Used for sorting; the higher the value, the higher up the list it is. Impacted if a divider is supplied
 - `divider()`: Used for sorting; "divides" options into their own section
 - `hoverColor()`: Used for aesthetic; changes the layer of color added when hovering over a button
 - `build()`: Completes the building process; no other options can be added or changed once built
 
-Not all entries are limited to these methods alone. Below are all the currently available entries and their extra methods.
+`type()` accepts a custom `ConfigType` enum, which determines whether the player can configurate the option if they're host on a server.
+- `CLIENT`: The player can configure the option whenever, and the option will not be overridden by any server. The server will not see any values changed here.
+- `SERVER`: The server can configure the option, and the option will be locked unless the player is the host of the server.
+- `COMMON`: The player can configure the option in the main menu and in worlds they host, as well as servers that aren't currently overriding the value. The server will override this config value if the server allows.
+
+> [!NOTE]
+> The 'host' of a server is only determined by singleplayer worlds and **INTEGRATED** servers. Dedicated servers will not determine a host. To change the values of dedicated servers, you must change the values in the server's config file and restart.
 
 ## BooleanEntry
 BooleanEntry allows for true/false values to be easily changed.
 
 ```java
-new BooleanEntry.Builder(Identifier identifier, boolean defaultValue)
+new BooleanEntry.Builder(String modID, String translation, boolean defaultValue)
 ```
 
 No extra build options come with BooleanEntry
@@ -61,7 +68,7 @@ No extra build options come with BooleanEntry
 StringEntry has a text input to the right of button, allowing for strings of text to be inputted.
 
 ```java
-new StringEntry.Builder(Identifier identifier, @Nullable String defaultValue)
+new StringEntry.Builder(String modID, String translation, @Nullable String defaultValue)
 // Despite being nullable, it will always return an empty string as a default value if null
 ```
 
@@ -73,7 +80,7 @@ StringEntry comes with extra builder options:
 IntegerEntry has a text input to the right of button, allowing for integers to be inputted. Values that are not integers will not be accepted and throw an in game warning.
 
 ```java
-new IntegerEntry.Builder(Identifier identifier, @Nullable Integer defaultValue)
+new IntegerEntry.Builder(String modID, String translation, @Nullable Integer defaultValue)
 // Despite being nullable, it will always return 0 as a default value if null
 ```
 
@@ -85,7 +92,7 @@ IntegerEntry comes with extra builder options:
 DoubleEntry has a text input to the right of button, allowing for doubles to be inputted. Values that are not doubles will not be accepted and throw an in game warning.
 
 ```java
-new DoubleEntry.Builder(Identifier identifier, @Nullable Double defaultValue)
+new DoubleEntry.Builder(String modID, String translation, @Nullable Double defaultValue)
 // Despite being nullable, it will always return 0d as a default value if null
 ```
 
@@ -97,7 +104,7 @@ DoubleEntry comes with extra builder options:
 FloatEntry has a text input to the right of button, allowing for doubles to be inputted. Values that are not floats will not be accepted and throw an in game warning.
 
 ```java
-new FloatEntry.Builder(Identifier identifier, @Nullable Float defaultValue)
+new FloatEntry.Builder(String modID, String translation, @Nullable Float defaultValue)
 // Despite being nullable, it will always return 0f as a default value if null
 ```
 
@@ -109,7 +116,7 @@ FloatEntry comes with extra builder options:
 WebsiteEntry will open a website on the player's default browser. Alternatively, this can also be used to open the file explorer in the running directory if the given directory is found. If a valid URL or path is not given, this will silently fail.
 
 ```java
-new WebsiteEntry.Builder(Identifier identifier, @NotNull String website)
+new WebsiteEntry.Builder(String modID, String translation, @NotNull String website)
 ```
 
 No extra build options come with WebsiteEntry
@@ -118,7 +125,7 @@ No extra build options come with WebsiteEntry
 ColorEntry supports both RGB and ARGB colors, and supplies players with an in-game color picker when opened.
 
 ```java
-new ColorEntry.Builder(Identifier identifier, @Nullable Integer defaultValue)
+new ColorEntry.Builder(String modID, String translation, @Nullable Integer defaultValue)
 // Despite being nullable, it will always return 0 (or 0x00000000) as a default value if null
 ```
 
@@ -129,7 +136,7 @@ ColorEntry comes with extra builder options:
 CustomEntry will execute a `Runnable` once clicked, allowing for anything to happen
 
 ```java
-new CustomEntry.Builder(Identifier identifier)
+new CustomEntry.Builder(String modID, String translation)
 ```
 
 CustomEntry comes with extra builder options:
@@ -139,7 +146,7 @@ CustomEntry comes with extra builder options:
 Despite also being called an Entry, DividerEntrys are not buttons, and instead are used for sorting and "dividing" mod options into multiple categories. Entries that do not have attached dividers will be added to the top of the configuration list, sorted by priority.
 
 ```java
-new DividerEntry.Builder(Identifier identifier)
+new DividerEntry.Builder(String modID, String translation)
 ```
 
 DividerEntry only comes with the following options:
