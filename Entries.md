@@ -170,6 +170,4 @@ Despite also being called an Entry, DividerEntrys are not buttons, and instead a
 new DividerEntry.Builder(String modID, String translation)
 ```
 
-DividerEntry **ONLY** comes with the following options:
-- `textColor()`: Sets the text and divider color of the divider
-- `priority()`: Used for sorting, sorts based on the priority of other dividers
+DividerEntry only has limited builder options due to it's nature.
