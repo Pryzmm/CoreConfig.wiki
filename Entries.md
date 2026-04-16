@@ -1,7 +1,7 @@
 # What Are Entries?
 Entries are what CoreConfig uses to setup configuration options for your mod. Each entry comes with a `Builder`, and allows for easy customization of the value, adding limitations, aesthetics, or helpful information for the player. All entries, once built, have a `getValue()` method, which will return either the default value, or a user changed value.
 
-All builders, with the exception of DividerEntrys and CustomEntrys, require 3 arguments: a mod ID, a translation, and a default value. The default value is used if it hasn't been changed in the config, or if the player does not have the CoreConfig mod installed.
+All builders, with the exception of DividerEntrys, EnumEntrys and CustomEntrys, require 3 arguments: a mod ID, a translation, and a default value. The default value is used if it hasn't been changed in the config, or if the player does not have the CoreConfig mod installed.
 
 Here's an example `BooleanEntry` with a divider that I use to change textures to switches:
 ```java
@@ -88,6 +88,18 @@ IntegerEntry comes with extra builder options:
 - `minimum()`: Sets the minimum value an integer should be to be considered valid
 - `maximum()`: Sets the maximum value an integer should be to be considered valid
 
+## LongEntry
+LongEntry has a text input to the right of button, allowing for longs to be inputted. Values that are not longs will not be accepted and throw an in game warning.
+
+```java
+new LongEntry.Builder(String modID, String translation, @Nullable Long defaultValue)
+// Despite being nullable, it will always return 0L as a default value if null
+```
+
+LongEntry comes with extra builder options:
+- `minimum()`: Sets the minimum value an long should be to be considered valid
+- `maximum()`: Sets the maximum value an long should be to be considered valid
+
 ## DoubleEntry
 DoubleEntry has a text input to the right of button, allowing for doubles to be inputted. Values that are not doubles will not be accepted and throw an in game warning.
 
@@ -132,6 +144,15 @@ new ColorEntry.Builder(String modID, String translation, @Nullable Integer defau
 ColorEntry comes with extra builder options:
 - `allowAlpha()`: Toggles the opacity slider when selecting a color; getValue() will usually return values such as 0xFFFFFF, where ARGB returns values such as 0xFFFFFFFF
 
+## EnumEntry
+EnumEntry will go through a list of enums when clicked, allowing for selection of custom values.
+
+```java
+new EnumEntry.Builder(String modID, String translation, String translation, @NotNull Class<T> enumClass, @NotNull T defaultValue)
+```
+
+No extra build options come with EnumEntry
+
 ## CustomEntry
 CustomEntry will execute a `Runnable` once clicked, allowing for anything to happen
 
@@ -149,6 +170,6 @@ Despite also being called an Entry, DividerEntrys are not buttons, and instead a
 new DividerEntry.Builder(String modID, String translation)
 ```
 
-DividerEntry only comes with the following options:
+DividerEntry **ONLY** comes with the following options:
 - `textColor()`: Sets the text and divider color of the divider
 - `priority()`: Used for sorting, sorts based on the priority of other dividers
